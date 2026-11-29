@@ -165,42 +165,6 @@
     stroke-dasharray: 4 13;
     vector-effect: non-scaling-stroke;
   }
-  #parallax-ship {
-    position: absolute;
-    left: 4%;
-    bottom: 22%;
-    width: 76px;
-    height: 34px;
-    opacity: 0.82;
-    transform: translate3d(0, 0, 0) rotate(-7deg);
-    transform-origin: 72% 50%;
-    will-change: transform;
-  }
-  #parallax-ship svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .ship-hull,
-  .ship-wing {
-    fill: rgba(5, 14, 22, 0.88);
-    stroke: rgba(127, 246, 255, 0.82);
-    stroke-width: 0.85;
-  }
-  .ship-wing { stroke: rgba(116, 255, 184, 0.68); }
-  .ship-core {
-    fill: rgba(255, 200, 97, 0.92);
-    stroke: rgba(255, 245, 207, 0.75);
-    stroke-width: 0.6;
-  }
-  .ship-trail {
-    fill: none;
-    stroke: rgba(63, 233, 255, 0.5);
-    stroke-width: 1.2;
-    stroke-linecap: round;
-    stroke-dasharray: 3 5;
-    animation: shipTrail 1.2s linear infinite;
-  }
   #effects-field {
     z-index: -2;
     overflow: hidden;
@@ -1302,9 +1266,6 @@
     0% { opacity: 1; transform: scale(1); }
     100% { opacity: 0; transform: scale(1.025); }
   }
-  @keyframes shipTrail {
-    to { stroke-dashoffset: -16; }
-  }
   @keyframes packetFlow {
     to { stroke-dashoffset: -240; }
   }
@@ -1382,7 +1343,6 @@
       background-position: center;
     }
     #parallax-landscape { height: 38vh; }
-    #parallax-ship { width: 56px; height: 25px; bottom: 19%; }
     .topnav { display: flex; }
     .layout { width: 100%; flex-direction: column; }
     .sidebar {
@@ -1528,15 +1488,6 @@
     </g>
     <path class="terrain-grid" d="M-40 372 C240 332 430 406 700 366 S1160 342 1480 390 M80 432 C350 362 584 432 860 382 S1240 370 1460 420"/>
   </svg>
-  <div id="parallax-ship">
-    <svg viewBox="0 0 78 34">
-      <path class="ship-trail" d="M2 18 L42 18"/>
-      <path class="ship-hull" d="M40 17 L70 8 L61 18 L70 27 Z"/>
-      <path class="ship-wing ship-wing-top" d="M44 16 L58 10 L53 17"/>
-      <path class="ship-wing" d="M44 20 L58 26 L53 19"/>
-      <circle class="ship-core" cx="62" cy="18" r="2.4"/>
-    </svg>
-  </div>
 </div>
 <div id="effects-field" aria-hidden="true"></div>
 <div id="network-packets" aria-hidden="true">
@@ -2461,7 +2412,6 @@
     var mountainFar = document.getElementById('mountain-far');
     var mountainMid = document.getElementById('mountain-mid');
     var mountainNear = document.getElementById('mountain-near');
-    var ship = document.getElementById('parallax-ship');
     if (reduce || !motif) return;
 
     var target = 0;
@@ -2482,11 +2432,9 @@
       var deepOffset = current * (mobile ? -4 : -16);
       var leftOffset = current * (mobile ? 0 : 15);
       var rightOffset = current * (mobile ? 0 : -11);
-      var farOffset = current * (mobile ? 2 : 7);
-      var midOffset = current * (mobile ? -2 : -7);
-      var nearOffset = current * (mobile ? -5 : -18);
-      var shipX = current * window.innerWidth * (mobile ? 0.72 : 0.86);
-      var shipY = current * window.innerHeight * (mobile ? -0.05 : -0.12);
+      var farOffset = current * (mobile ? 6 : 18);
+      var midOffset = current * (mobile ? -10 : -30);
+      var nearOffset = current * (mobile ? -20 : -52);
 
       motif.style.transform = 'translate3d(0,' + deepOffset.toFixed(2) + 'px,0) scale(1.025)';
       if (leftRail) leftRail.style.transform = 'translate3d(0,' + leftOffset.toFixed(2) + 'px,0)';
@@ -2494,11 +2442,6 @@
       if (mountainFar) mountainFar.style.transform = 'translate3d(0,' + farOffset.toFixed(2) + 'px,0)';
       if (mountainMid) mountainMid.style.transform = 'translate3d(0,' + midOffset.toFixed(2) + 'px,0)';
       if (mountainNear) mountainNear.style.transform = 'translate3d(0,' + nearOffset.toFixed(2) + 'px,0)';
-      if (ship) {
-        ship.style.transform =
-          'translate3d(' + shipX.toFixed(2) + 'px,' + shipY.toFixed(2) + 'px,0) rotate(' +
-          (-7 - current * 8).toFixed(2) + 'deg)';
-      }
 
       if (Math.abs(target - current) > 0.001) requestFrame();
     }
