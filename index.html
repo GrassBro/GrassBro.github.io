@@ -132,50 +132,12 @@
   }
   #motif-layer {
     z-index: -3;
-    background-image: url("images/research-background.webp");
+    background-image: url("images/research-network.svg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: 100% 100%;
     transform: translate3d(0, 0, 0) scale(1.025);
     will-change: transform;
-  }
-  #parallax-landscape {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: -3;
-    height: min(48vh, 470px);
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .mountain-scene {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  #mountain-far,
-  #mountain-mid,
-  #mountain-near {
-    will-change: transform;
-  }
-  .mountain-fill { opacity: 0.86; }
-  .mountain-ridge {
-    fill: none;
-    stroke: rgba(127, 246, 255, 0.14);
-    stroke-width: 0.65;
-    vector-effect: non-scaling-stroke;
-  }
-  #mountain-mid .mountain-ridge { stroke: rgba(116, 255, 184, 0.15); }
-  #mountain-near .mountain-ridge { stroke: rgba(63, 233, 255, 0.2); }
-  .terrain-grid {
-    fill: none;
-    stroke: rgba(127, 246, 255, 0.09);
-    stroke-width: 0.6;
-    stroke-dasharray: 4 13;
-    vector-effect: non-scaling-stroke;
   }
   #effects-field {
     z-index: -2;
@@ -1138,7 +1100,30 @@
   }
 
   /* Publications */
-  .pub-list { display: flex; flex-direction: column; gap: 10px; }
+  .pub-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 34px;
+  }
+  .pub-list::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(63, 233, 255, 0.5) 7%,
+      rgba(116, 255, 184, 0.3) 55%,
+      transparent
+    );
+    box-shadow: 0 0 12px rgba(63, 233, 255, 0.18);
+    pointer-events: none;
+  }
   .pub-item {
     --venue: 63, 233, 255;
     position: relative;
@@ -1186,10 +1171,10 @@
   }
   .pub-item.venue-aaai { --venue: 116, 255, 184; }
   .pub-item.venue-cvpr { --venue: 63, 233, 255; }
-  .pub-item.venue-tdsc { --venue: 183, 140, 255; }
-  .pub-item.venue-ijcv { --venue: 255, 200, 97; }
+  .pub-item.venue-tdsc { --venue: 127, 200, 255; }
+  .pub-item.venue-ijcv { --venue: 150, 235, 255; }
   .pub-item.venue-tip { --venue: 127, 246, 255; }
-  .pub-item.venue-bmvc { --venue: 255, 94, 168; }
+  .pub-item.venue-bmvc { --venue: 255, 200, 97; }
   .pub-index {
     font-family: var(--mono);
     font-size: 12px;
@@ -1198,7 +1183,33 @@
     position: relative;
     z-index: 1;
   }
+  .pub-index::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--venue), 0.9);
+    background: #07101a;
+    box-shadow: 0 0 0 3px rgba(var(--venue), 0.08), 0 0 10px rgba(var(--venue), 0.5);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .pub-index::after {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 8px;
+    width: 14px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(var(--venue), 0.75), transparent);
+  }
   .pub-item:hover .pub-index { color: rgb(var(--venue)); }
+  .pub-item:hover .pub-index::before {
+    background: rgb(var(--venue));
+    transform: scale(1.25);
+  }
   .pub-body { min-width: 0; position: relative; z-index: 1; }
   .pub-title-row { margin-bottom: 5px; }
   .pub-title {
@@ -1209,14 +1220,17 @@
     font-weight: 600;
     color: #eaf3ff;
     line-height: 1.4;
-    text-decoration: none;
-    transition: color 0.15s, text-shadow 0.15s;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: color 0.15s, text-shadow 0.15s, text-decoration-color 0.25s ease;
   }
   .pub-title:hover,
   .pub-title:focus-visible {
-    color: var(--cyan);
-    text-shadow: 1px 0 rgba(255, 94, 168, 0.38), -1px 0 rgba(63, 233, 255, 0.32);
-    animation: signalJitter 0.22s steps(2, end) 1;
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(63, 233, 255, 0.28);
+    text-decoration-color: var(--cyan);
   }
   .pub-authors { font-size: 12.5px; color: var(--text-faint); margin-bottom: 4px; }
   .pub-authors .self { color: var(--green); font-weight: 600; }
@@ -1243,8 +1257,6 @@
   .pub-link:hover {
     color: var(--green);
     opacity: 1;
-    text-shadow: 1px 0 rgba(255, 94, 168, 0.34), -1px 0 rgba(63, 233, 255, 0.38);
-    animation: signalJitter 0.22s steps(2, end) 1;
   }
   .pub-telemetry {
     margin-top: 7px;
@@ -1460,7 +1472,6 @@
       background-size: cover;
       background-position: center;
     }
-    #parallax-landscape { height: 38vh; }
     .topnav { display: flex; }
     .layout { width: 100%; flex-direction: column; }
     .sidebar {
@@ -1494,6 +1505,10 @@
     }
     .hero .section-text { max-width: none; }
     .hero-scene-label { display: none; }
+    .pub-list { padding-left: 0; }
+    .pub-list::before,
+    .pub-index::before,
+    .pub-index::after { display: none; }
     .pub-item { min-width: 0; grid-template-columns: 34px minmax(0, 1fr); padding: 16px 16px 16px 12px; }
   }
   @media (max-width: 480px) {
@@ -1594,37 +1609,6 @@
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 <div id="atmosphere-layer" aria-hidden="true"></div>
 <div id="motif-layer" aria-hidden="true"></div>
-<div id="parallax-landscape" aria-hidden="true">
-  <svg class="mountain-scene" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice">
-    <defs>
-      <linearGradient id="mountainFarFade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgba(28, 82, 102, 0.17)"/>
-        <stop offset="1" stop-color="rgba(7, 16, 24, 0)"/>
-      </linearGradient>
-      <linearGradient id="mountainMidFade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgba(9, 31, 42, 0.38)"/>
-        <stop offset="1" stop-color="rgba(4, 9, 15, 0.05)"/>
-      </linearGradient>
-      <linearGradient id="mountainNearFade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgba(3, 9, 14, 0.74)"/>
-        <stop offset="1" stop-color="rgba(2, 5, 9, 0.16)"/>
-      </linearGradient>
-    </defs>
-    <g id="mountain-far">
-      <path class="mountain-fill" fill="url(#mountainFarFade)" d="M-80 285 L85 210 L178 242 L314 135 L432 226 L558 158 L690 248 L828 122 L968 230 L1114 152 L1252 236 L1390 174 L1520 264 L1520 440 L-80 440 Z"/>
-      <path class="mountain-ridge" d="M-80 285 L85 210 L178 242 L314 135 L432 226 L558 158 L690 248 L828 122 L968 230 L1114 152 L1252 236 L1390 174 L1520 264"/>
-    </g>
-    <g id="mountain-mid">
-      <path class="mountain-fill" fill="url(#mountainMidFade)" d="M-80 348 L82 278 L216 322 L372 214 L504 312 L650 250 L792 334 L938 230 L1080 324 L1238 250 L1392 326 L1520 288 L1520 440 L-80 440 Z"/>
-      <path class="mountain-ridge" d="M-80 348 L82 278 L216 322 L372 214 L504 312 L650 250 L792 334 L938 230 L1080 324 L1238 250 L1392 326 L1520 288"/>
-    </g>
-    <g id="mountain-near">
-      <path class="mountain-fill" fill="url(#mountainNearFade)" d="M-80 410 L122 338 L294 386 L470 306 L648 394 L820 334 L986 404 L1160 336 L1320 396 L1498 350 L1520 440 L-80 440 Z"/>
-      <path class="mountain-ridge" d="M-80 410 L122 338 L294 386 L470 306 L648 394 L820 334 L986 404 L1160 336 L1320 396 L1498 350"/>
-    </g>
-    <path class="terrain-grid" d="M-40 372 C240 332 430 406 700 366 S1160 342 1480 390 M80 432 C350 362 584 432 860 382 S1240 370 1460 420"/>
-  </svg>
-</div>
 <div id="effects-field" aria-hidden="true"></div>
 <div id="network-packets" aria-hidden="true">
   <svg class="packet-rail left" viewBox="0 0 230 1000" preserveAspectRatio="none">
@@ -2580,9 +2564,6 @@
     var motif = document.getElementById('motif-layer');
     var leftRail = document.querySelector('.packet-rail.left');
     var rightRail = document.querySelector('.packet-rail.right');
-    var mountainFar = document.getElementById('mountain-far');
-    var mountainMid = document.getElementById('mountain-mid');
-    var mountainNear = document.getElementById('mountain-near');
     if (reduce || !motif) return;
 
     var target = 0;
@@ -2603,16 +2584,10 @@
       var deepOffset = current * (mobile ? -4 : -16);
       var leftOffset = current * (mobile ? 0 : 15);
       var rightOffset = current * (mobile ? 0 : -11);
-      var farOffset = current * (mobile ? 6 : 18);
-      var midOffset = current * (mobile ? -10 : -30);
-      var nearOffset = current * (mobile ? -20 : -52);
 
       motif.style.transform = 'translate3d(0,' + deepOffset.toFixed(2) + 'px,0) scale(1.025)';
       if (leftRail) leftRail.style.transform = 'translate3d(0,' + leftOffset.toFixed(2) + 'px,0)';
       if (rightRail) rightRail.style.transform = 'scaleX(-1) translate3d(0,' + rightOffset.toFixed(2) + 'px,0)';
-      if (mountainFar) mountainFar.style.transform = 'translate3d(0,' + farOffset.toFixed(2) + 'px,0)';
-      if (mountainMid) mountainMid.style.transform = 'translate3d(0,' + midOffset.toFixed(2) + 'px,0)';
-      if (mountainNear) mountainNear.style.transform = 'translate3d(0,' + nearOffset.toFixed(2) + 'px,0)';
 
       if (Math.abs(target - current) > 0.001) requestFrame();
     }

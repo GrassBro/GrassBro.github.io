@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fe9ff"/>
+      <stop offset="0.55" stop-color="#7ff6ff"/>
+      <stop offset="1" stop-color="#74ffb8"/>
+    </linearGradient>
+    <linearGradient id="signalFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fe9ff" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#3fe9ff" stop-opacity="0.8"/>
+      <stop offset="0.8" stop-color="#74ffb8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#74ffb8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="node">
+      <stop offset="0" stop-color="#f4ffff" stop-opacity="1"/>
+      <stop offset="0.28" stop-color="#7ff6ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#3fe9ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nodeGreen">
+      <stop offset="0" stop-color="#f4fffd" stop-opacity="1"/>
+      <stop offset="0.28" stop-color="#74ffb8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#74ffb8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Long-range neural constellation -->
+  <g fill="none" stroke="url(#signal)" stroke-linecap="round">
+    <g opacity="0.2" stroke-width="1">
+      <path d="M70 520 C 250 430, 420 610, 610 510 S 980 370, 1180 500 S 1450 620, 1570 540"/>
+      <path d="M110 860 C 300 760, 470 900, 660 800 S 1020 700, 1240 820 S 1460 900, 1580 840"/>
+      <path d="M280 180 C 470 260, 620 120, 800 220 S 1120 300, 1330 180"/>
+      <path d="M210 330 C 380 250, 520 390, 700 300 S 1010 210, 1210 330 S 1430 400, 1540 300"/>
+      <path d="M160 690 C 330 620, 500 730, 690 650 S 1030 560, 1230 680 S 1440 740, 1550 660"/>
+    </g>
+    <g opacity="0.13" stroke-width="0.8" stroke-dasharray="2 9">
+      <path d="M70 520 L 280 180 L 610 510 L 800 220 L 1180 500 L 1330 180 L 1570 540"/>
+      <path d="M110 860 L 210 330 L 660 800 L 700 300 L 1240 820 L 1210 330 L 1580 840"/>
+      <path d="M280 180 L 210 330 L 160 690 L 110 860"/>
+      <path d="M1330 180 L 1210 330 L 1230 680 L 1240 820"/>
+    </g>
+  </g>
+
+  <g>
+    <circle cx="70" cy="520" r="9" fill="url(#node)" opacity="0.8"/>
+    <circle cx="280" cy="180" r="7" fill="url(#node)" opacity="0.7"/>
+    <circle cx="210" cy="330" r="6" fill="url(#nodeGreen)" opacity="0.7"/>
+    <circle cx="160" cy="690" r="7" fill="url(#node)" opacity="0.6"/>
+    <circle cx="110" cy="860" r="9" fill="url(#nodeGreen)" opacity="0.7"/>
+    <circle cx="610" cy="510" r="8" fill="url(#node)" opacity="0.75"/>
+    <circle cx="700" cy="300" r="6" fill="url(#nodeGreen)" opacity="0.65"/>
+    <circle cx="660" cy="800" r="8" fill="url(#node)" opacity="0.65"/>
+    <circle cx="800" cy="220" r="7" fill="url(#node)" opacity="0.7"/>
+    <circle cx="1180" cy="500" r="8" fill="url(#nodeGreen)" opacity="0.7"/>
+    <circle cx="1210" cy="330" r="6" fill="url(#node)" opacity="0.65"/>
+    <circle cx="1230" cy="680" r="7" fill="url(#node)" opacity="0.6"/>
+    <circle cx="1240" cy="820" r="8" fill="url(#nodeGreen)" opacity="0.65"/>
+    <circle cx="1330" cy="180" r="8" fill="url(#node)" opacity="0.75"/>
+    <circle cx="1570" cy="540" r="9" fill="url(#nodeGreen)" opacity="0.7"/>
+    <circle cx="1580" cy="840" r="8" fill="url(#node)" opacity="0.65"/>
+  </g>
+
+  <!-- Feature pyramid / convolutional hierarchy -->
+  <g transform="translate(34 92)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <text x="0" y="0" fill="#8293a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="2">FEATURE PYRAMID</text>
+    <path d="M0 12h214" stroke="#3fe9ff" stroke-opacity="0.18"/>
+    <g stroke="#3fe9ff" stroke-width="1" stroke-opacity="0.72">
+      <rect x="0" y="74" width="40" height="74" rx="2"/>
+      <path d="M7 88h26M7 101h26M7 114h26M7 127h26M7 140h26"/>
+      <rect x="54" y="60" width="40" height="60" rx="2"/>
+      <path d="M61 73h26M61 85h26M61 97h26M61 109h26"/>
+      <rect x="108" y="48" width="40" height="46" rx="2"/>
+      <path d="M115 60h26M115 71h26M115 82h26"/>
+      <rect x="162" y="38" width="40" height="32" rx="2"/>
+      <path d="M169 49h26M169 59h26"/>
+      <rect x="216" y="30" width="40" height="20" rx="2"/>
+      <path d="M223 40h26"/>
+    </g>
+    <g stroke="#74ffb8" stroke-width="1" stroke-opacity="0.6">
+      <path d="M40 111h14M48 107l6 4-6 4"/>
+      <path d="M94 90h14M102 86l6 4-6 4"/>
+      <path d="M148 71h14M156 67l6 4-6 4"/>
+      <path d="M202 54h14M210 50l6 4-6 4"/>
+      <path d="M20 74 C 60 20, 150 18, 182 38" stroke-dasharray="3 7"/>
+      <path d="M74 60 C 104 26, 150 24, 202 30" stroke-dasharray="3 7"/>
+    </g>
+    <circle cx="20" cy="74" r="5" fill="url(#nodeGreen)"/>
+    <circle cx="74" cy="60" r="5" fill="url(#nodeGreen)"/>
+    <circle cx="182" cy="38" r="5" fill="url(#nodeGreen)"/>
+    <circle cx="256" cy="40" r="7" fill="url(#node)"/>
+    <path d="M256 40h34" stroke="url(#signal)" stroke-opacity="0.55"/>
+    <circle cx="296" cy="40" r="4" fill="#f4ffff" opacity="0.8"/>
+  </g>
+
+  <!-- Attention field -->
+  <g transform="translate(34 628)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <text x="0" y="0" fill="#8293a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="2">ATTENTION FIELD</text>
+    <path d="M0 12h214" stroke="#3fe9ff" stroke-opacity="0.18"/>
+    <g stroke="#3fe9ff" stroke-width="1" stroke-opacity="0.55">
+      <rect x="0" y="34" width="22" height="14" rx="2"/>
+      <rect x="32" y="34" width="22" height="14" rx="2"/>
+      <rect x="64" y="34" width="22" height="14" rx="2"/>
+      <rect x="96" y="34" width="22" height="14" rx="2"/>
+      <rect x="128" y="34" width="22" height="14" rx="2"/>
+      <rect x="160" y="34" width="22" height="14" rx="2"/>
+    </g>
+    <g stroke="#3fe9ff" stroke-width="0.8" stroke-opacity="0.26">
+      <path d="M0 70h182M0 92h182M0 114h182M0 136h182M0 158h182M0 180h182"/>
+      <path d="M0 70v110M30 70v110M60 70v110M90 70v110M120 70v110M150 70v110M182 70v110"/>
+    </g>
+    <g fill="#3fe9ff">
+      <rect x="2" y="72" width="26" height="18" opacity="0.12"/>
+      <rect x="32" y="94" width="26" height="18" opacity="0.2"/>
+      <rect x="62" y="72" width="26" height="18" opacity="0.1"/>
+      <rect x="92" y="116" width="26" height="18" opacity="0.24"/>
+      <rect x="122" y="138" width="26" height="18" opacity="0.16"/>
+      <rect x="152" y="160" width="28" height="18" opacity="0.26"/>
+      <rect x="2" y="160" width="26" height="18" opacity="0.08"/>
+      <rect x="62" y="138" width="26" height="18" opacity="0.1"/>
+      <rect x="122" y="94" width="26" height="18" opacity="0.12"/>
+    </g>
+    <g fill="#74ffb8">
+      <rect x="32" y="72" width="26" height="18" opacity="0.5"/>
+      <rect x="92" y="94" width="26" height="18" opacity="0.42"/>
+      <rect x="152" y="116" width="28" height="18" opacity="0.5"/>
+      <rect x="62" y="160" width="26" height="18" opacity="0.34"/>
+    </g>
+    <g stroke="#ff5ea8" stroke-width="0.9" stroke-opacity="0.5">
+      <path d="M11 48 C 18 58, 30 64, 45 72"/>
+      <path d="M75 48 C 78 60, 88 66, 105 94"/>
+      <path d="M139 48 C 146 64, 156 78, 166 116"/>
+    </g>
+    <circle cx="45" cy="72" r="4" fill="url(#nodeGreen)"/>
+    <circle cx="105" cy="94" r="4" fill="url(#nodeGreen)"/>
+    <circle cx="166" cy="116" r="4" fill="url(#nodeGreen)"/>
+  </g>
+
+  <!-- Multimodal fusion -->
+  <g transform="translate(1320 92)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <text x="250" y="0" text-anchor="end" fill="#8293a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="2">MULTIMODAL FUSION</text>
+    <path d="M0 12h244" stroke="#3fe9ff" stroke-opacity="0.18"/>
+    <g stroke="#3fe9ff" stroke-width="1" stroke-opacity="0.72">
+      <rect x="0" y="40" width="18" height="18" rx="2"/>
+      <rect x="26" y="40" width="18" height="18" rx="2"/>
+      <rect x="52" y="40" width="18" height="18" rx="2"/>
+      <rect x="78" y="40" width="18" height="18" rx="2"/>
+      <path d="M96 49 C 120 49, 126 70, 146 78"/>
+    </g>
+    <g stroke="#74ffb8" stroke-width="1" stroke-opacity="0.72">
+      <rect x="0" y="122" width="18" height="8" rx="2"/>
+      <rect x="26" y="122" width="18" height="8" rx="2"/>
+      <rect x="52" y="122" width="18" height="8" rx="2"/>
+      <rect x="78" y="122" width="18" height="8" rx="2"/>
+      <path d="M96 126 C 120 126, 126 104, 146 96"/>
+    </g>
+    <g stroke="#7ff6ff" stroke-width="0.8" stroke-opacity="0.34" stroke-dasharray="2 6">
+      <path d="M9 58 L 9 122"/>
+      <path d="M35 58 L 35 122"/>
+      <path d="M61 58 L 61 122"/>
+      <path d="M87 58 L 87 122"/>
+      <path d="M9 58 L 35 122"/>
+      <path d="M35 58 L 61 122"/>
+      <path d="M61 58 L 87 122"/>
+    </g>
+    <path d="M146 66 L 176 78 L 176 96 L 146 108 L 116 96 L 116 78 Z" stroke="#ff5ea8" stroke-opacity="0.7"/>
+    <circle cx="146" cy="87" r="11" fill="url(#node)" opacity="0.9"/>
+    <path d="M176 87h26" stroke="url(#signal)" stroke-opacity="0.6"/>
+    <circle cx="214" cy="87" r="7" fill="url(#nodeGreen)"/>
+    <g stroke="#74ffb8" stroke-opacity="0.5">
+      <path d="M214 87 C 226 66, 236 58, 248 50"/>
+      <path d="M214 87h34"/>
+      <path d="M214 87 C 226 108, 236 116, 248 124"/>
+    </g>
+    <circle cx="250" cy="50" r="4" fill="#f4ffff" opacity="0.8"/>
+    <circle cx="250" cy="87" r="4" fill="#f4ffff" opacity="0.8"/>
+    <circle cx="250" cy="124" r="4" fill="#f4ffff" opacity="0.8"/>
+  </g>
+
+  <!-- Saliency decoder -->
+  <g transform="translate(1320 620)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <text x="244" y="0" text-anchor="end" fill="#8293a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="2">SALIENCY DECODER</text>
+    <path d="M0 12h244" stroke="#3fe9ff" stroke-opacity="0.18"/>
+    <g stroke="#3fe9ff" stroke-width="1" stroke-opacity="0.7">
+      <rect x="0" y="40" width="38" height="26" rx="2"/>
+      <rect x="14" y="76" width="32" height="22" rx="2"/>
+      <rect x="28" y="108" width="26" height="18" rx="2"/>
+      <rect x="40" y="136" width="20" height="14" rx="2"/>
+      <rect x="66" y="156" width="18" height="12" rx="2"/>
+      <rect x="92" y="136" width="20" height="14" rx="2"/>
+      <rect x="106" y="108" width="26" height="18" rx="2"/>
+      <rect x="120" y="76" width="32" height="22" rx="2"/>
+      <rect x="134" y="40" width="38" height="26" rx="2"/>
+    </g>
+    <g stroke="#74ffb8" stroke-width="1" stroke-opacity="0.56">
+      <path d="M38 53h96" stroke-dasharray="3 6"/>
+      <path d="M46 87h74" stroke-dasharray="3 6"/>
+      <path d="M54 117h52" stroke-dasharray="3 6"/>
+      <path d="M60 143h32" stroke-dasharray="3 6"/>
+      <path d="M19 66v10M30 98v10M41 126v10M84 156v-6M101 136v-10M119 108v-10M139 76v-10"/>
+    </g>
+    <path d="M172 53h26" stroke="url(#signal)" stroke-opacity="0.62"/>
+    <path d="M198 40 C 216 28, 236 34, 240 52 C 244 70, 230 84, 212 82 C 196 80, 188 66, 192 52 C 194 46, 196 43, 198 40 Z" stroke="#ff5ea8" stroke-opacity="0.7"/>
+    <path d="M204 48 C 214 42, 226 46, 228 56 C 230 64, 222 72, 212 70 C 204 68, 200 60, 202 54" stroke="#74ffb8" stroke-opacity="0.62"/>
+    <circle cx="214" cy="58" r="6" fill="url(#nodeGreen)"/>
+  </g>
+
+  <!-- Edge buses and registration marks -->
+  <g fill="none" stroke="#3fe9ff" stroke-linecap="round">
+    <path d="M18 250v360" stroke="url(#signalFade)" stroke-width="1" opacity="0.5"/>
+    <path d="M1582 250v360" stroke="url(#signalFade)" stroke-width="1" opacity="0.5"/>
+    <g stroke-width="1" opacity="0.4">
+      <path d="M14 270h8M14 310h5M14 350h8M14 390h5M14 430h8M14 470h5M14 510h8M14 550h5M14 590h8"/>
+      <path d="M1578 270h8M1581 310h5M1578 350h8M1581 390h5M1578 430h8M1581 470h5M1578 510h8M1581 550h5M1578 590h8"/>
+    </g>
+    <g stroke-width="1" opacity="0.34">
+      <path d="M300 22h8M340 22h5M380 22h8M420 22h5M460 22h8M500 22h5"/>
+      <path d="M1100 978h8M1140 978h5M1180 978h8M1220 978h5M1260 978h8M1300 978h5"/>
+      <path d="M22 22h18M22 22v18M1578 22h-18M1578 22v18M22 978h18M22 978v-18M1578 978h-18M1578 978v-18"/>
+    </g>
+  </g>
+</svg>
