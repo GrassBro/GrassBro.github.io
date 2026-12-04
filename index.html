@@ -109,6 +109,18 @@
   }
 
   /* Mouse-reactive neural background */
+  #atmosphere-layer {
+    position: fixed;
+    inset: -3%;
+    z-index: -3;
+    background-image: url("images/research-atmosphere.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.9;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
   #motif-layer,
   #effects-field {
     position: fixed;
@@ -1029,6 +1041,7 @@
   /* Publications */
   .pub-list { display: flex; flex-direction: column; gap: 10px; }
   .pub-item {
+    --venue: 63, 233, 255;
     position: relative;
     display: grid;
     grid-template-columns: 46px 1fr;
@@ -1036,7 +1049,7 @@
     padding: 18px 20px 18px 14px;
     background-color: rgba(8, 13, 22, 0.94);
     border: 1px solid var(--line);
-    border-left: 2px solid transparent;
+    border-left: 2px solid rgba(var(--venue), 0.5);
     border-radius: var(--radius-sm);
     transition: border-color 0.2s, border-left-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.15s;
   }
@@ -1046,7 +1059,7 @@
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(63, 233, 255, 0.13), transparent 62%);
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--venue), 0.13), transparent 62%);
     opacity: 0;
     transition: opacity 0.25s;
     z-index: 0;
@@ -1059,19 +1072,25 @@
     top: 0;
     height: 1px;
     z-index: 2;
-    background: linear-gradient(90deg, transparent, rgba(116, 255, 184, 0.74), transparent);
+    background: linear-gradient(90deg, transparent, rgba(var(--venue), 0.74), transparent);
     opacity: 0;
     pointer-events: none;
   }
   .pub-item:hover::after { animation: publicationScan 1.15s ease-out 1; }
   .pub-item:hover::before { opacity: 1; }
   .pub-item:hover {
-    border-left-color: var(--cyan);
-    border-color: rgba(63, 233, 255, 0.28);
+    border-left-color: rgb(var(--venue));
+    border-color: rgba(var(--venue), 0.34);
     background-color: rgba(12, 20, 32, 0.98);
-    box-shadow: 0 0 22px rgba(63, 233, 255, 0.08);
+    box-shadow: 0 0 22px rgba(var(--venue), 0.1);
     transform: translateX(2px);
   }
+  .pub-item.venue-aaai { --venue: 116, 255, 184; }
+  .pub-item.venue-cvpr { --venue: 63, 233, 255; }
+  .pub-item.venue-tdsc { --venue: 183, 140, 255; }
+  .pub-item.venue-ijcv { --venue: 255, 200, 97; }
+  .pub-item.venue-tip { --venue: 127, 246, 255; }
+  .pub-item.venue-bmvc { --venue: 255, 94, 168; }
   .pub-index {
     font-family: var(--mono);
     font-size: 12px;
@@ -1080,7 +1099,7 @@
     position: relative;
     z-index: 1;
   }
-  .pub-item:hover .pub-index { color: var(--cyan); }
+  .pub-item:hover .pub-index { color: rgb(var(--venue)); }
   .pub-body { min-width: 0; position: relative; z-index: 1; }
   .pub-title-row { margin-bottom: 5px; }
   .pub-title {
@@ -1102,7 +1121,7 @@
   }
   .pub-authors { font-size: 12.5px; color: var(--text-faint); margin-bottom: 4px; }
   .pub-authors .self { color: var(--green); font-weight: 600; }
-  .pub-venue { font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
+  .pub-venue { font-family: var(--mono); font-size: 11px; color: rgba(var(--venue), 0.82); }
   .pub-links {
     display: flex;
     align-items: center;
@@ -1140,7 +1159,7 @@
     gap: 12px;
     width: fit-content;
     padding: 5px 0 2px;
-    color: rgba(127, 246, 255, 0.72);
+    color: rgba(var(--venue), 0.8);
     font-size: 8px;
     letter-spacing: 0.7px;
     cursor: pointer;
@@ -1457,6 +1476,7 @@
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<div id="atmosphere-layer" aria-hidden="true"></div>
 <div id="motif-layer" aria-hidden="true"></div>
 <div id="parallax-landscape" aria-hidden="true">
   <svg class="mountain-scene" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice">
@@ -1887,6 +1907,15 @@
 
 <script>
   (function () {
+    var venueClasses = [
+      'venue-aaai',
+      'venue-cvpr',
+      'venue-tdsc',
+      'venue-cvpr',
+      'venue-ijcv',
+      'venue-tip',
+      'venue-bmvc'
+    ];
     var telemetry = [
       {
         problem: 'Mirror regions preserve strong motion and depth discontinuities across video frames.',
@@ -1954,6 +1983,7 @@
     }
 
     document.querySelectorAll('.pub-item').forEach(function (item, index) {
+      if (venueClasses[index]) item.classList.add(venueClasses[index]);
       var data = telemetry[index];
       var body = item.querySelector('.pub-body');
       if (!data || !body) return;
